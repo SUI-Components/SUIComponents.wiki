@@ -75,3 +75,50 @@ Click on it to display all the info related to the current simulation:
 ![](.assets/opti-helper-open.png)
 
 > If you open the JS console, you'll find a stack of usefull logs to see what's Optimizely doing internally.
+
+## Debugging
+
+To debug the state of your experiments, you can log it in the console:
+
+```js
+optimizely.get('state').getExperimentStates()
+```
+
+It will return an object with experiments referenced by their id:
+
+```
+
+{
+  "8744731652": {
+    "audiences": [],
+    "variation": {
+      "id": "8735263606",
+      "name": "Original"
+    },
+    "visitorRedirected": false,
+    "isActive": true,
+    "id": "8744731652",
+    "experimentName": "[TM] Save search button in list",
+    "isInExperimentHoldback": true
+  },
+  "8741811586": {
+    "audiences": [],
+    "variation": {
+      "id": "8735161426",
+      "name": "Original"
+    },
+    "visitorRedirected": false,
+    "isActive": true,
+    "id": "8741811586",
+    "experimentName": "New search Map",
+    "isInExperimentHoldback": false
+  }
+}
+```
+
+Each object contains all info about the experiment state for the current user.
+
+> The variation will be desplayed to user only if both `isActive` and `isInExperimentHoldback` equal `true`.
+> Even if `isActive` and `variation` have a value, **if `isInExperimentHoldback` equals `false` it means that the experiment is not active for the current user**.
+
+> This last can also be used to debug in production environments
